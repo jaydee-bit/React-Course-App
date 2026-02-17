@@ -11,18 +11,18 @@ function Greeting({name, age}){ //destructuring/ shortway instead of using props
 
 
 function App() {
-  const [showGreeting, setShowGreeting] = useState(false);
-  
-  function toggleGreeting(){
-    setShowGreeting(!showGreeting);
+  const [name, setName] = useState("");
+
+  function handleChange(event){
+    const value = event.target.value;
+    setName(value);
   }
 
 
   return (
     <div>
-      <button onClick={toggleGreeting}>Show Greeting</button>
-      {showGreeting && <Greeting name={"Jaydee"} age={20} />}
-      
+      <input type='text' placeholder='Name...' onChange={handleChange}/>
+      <h1>{name}</h1>
     </div>
   );
   
