@@ -1,19 +1,11 @@
 import { useState } from 'react';
 import './App.css'
 
-function Greeting({name, age}){ //destructuring/ shortway instead of using props.name/props.age
- return (
-   <h1 id="greet">
-     Hello I am {name}, I am {age} years old.
-   </h1>
- );
-}
-
 
 function App() {
   const [name, setName] = useState("");
 
-  function handleChange(event){
+  function handleChange(event){ 
     const value = event.target.value;
     setName(value);
   }
