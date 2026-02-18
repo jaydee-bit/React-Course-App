@@ -27,3 +27,29 @@ function App() {
 //This is a ternary operator in a component
 {showGreeting ? (<Greeting name={"Jaydee"} age={20} />) : <button>Click Me</button>}
 // if showGreeting is true it renders <Greeting/>       // if false it renders <button>
+
+
+function TodoList() {
+  const todos = [
+    {id: 1, text: "Learn JSX"},
+    {id: 2, text: "Understand props"},
+    {id:3, text: "Master state & events"}
+  ];
+
+
+  return (
+    <div>
+      <h2>My React Todos</h2>
+      <ul>
+        {todos.map((todo)=> 
+        <li key={todo.id}>{todo.text}</li>
+        )}
+      </ul>
+    </div>
+  );
+
+
+this is the same as foreach
+  {todos.map((todo) =>
+    <li>{todo.text}</li>
+  )}
