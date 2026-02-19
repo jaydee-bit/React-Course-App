@@ -1,34 +1,42 @@
 import { useState } from 'react';
 import './App.css'
+import { Link, Route, Routes } from 'react-router-dom';
 
+function HomePage(){
+  return(
+    <h1>Home Page</h1>
+  )
+}
 
-function TodoList() {
-  const todos = [
-    {id: 1, text: "Learn JSX"},
-    {id: 2, text: "Understand props"},
-    {id:3, text: "Master state & events"}
-  ];
+function AboutPage(){
+  return(
+    <h1>About Page</h1>
+  )
+}
 
-
-  return (
-    <div>
-      <h2>My React Todos</h2>
-      <ul>
-        {todos.map((todo)=> 
-        <li key={todo.id}>{todo.text}</li>
-        )}
-      </ul>
-    </div>
-  );
-  
+function ContactPage(){
+  return(
+    <h1>Contact Page</h1>
+  )
 }
 
 function App(){
-  return(
+  return (
     <div>
-      <TodoList/>
+      <nav style={{ display: "flex", gap: "1rem", marginBottom: "1rem" }}>
+        <Link to="/">Home</Link>
+        <Link to="/about">About</Link>
+        <Link to="/contact">Contact</Link>
+      </nav>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/contact" element={<ContactPage/>}/>
+        <Route path="*" element={<h1>404 Not Found</h1>} />
+      </Routes>
+      <div>Footer</div>
     </div>
-  )
+  );
 }
 
 
