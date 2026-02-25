@@ -1,45 +1,34 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react'
 import './App.css'
-import { Link, Route, Routes } from 'react-router-dom';
 
-function HomePage(){
-  return(
-    <h1>Home Page</h1>
-  )
-}
 
-function AboutPage(){
-  return(
-    <h1>About Page</h1>
-  )
-}
+export default function App(){
+const [showCounter, setShowCounter] = useState(false);
 
-function ContactPage(){
-  return(
-    <h1>Contact Page</h1>
-  )
-}
+//Mounting -> Updating -> Unmounting
 
-function App(){
   return (
     <div>
-      <nav style={{ display: "flex", gap: "1rem", marginBottom: "1rem" }}>
-        <Link to="/">Home</Link>
-        <Link to="/about">About</Link>
-        <Link to="/contact">Contact</Link>
-      </nav>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/contact" element={<ContactPage/>}/>
-        <Route path="*" element={<h1>404 Not Found</h1>} />
-      </Routes>
-      <div>Footer</div>
+      <button onClick={() => setShowCounter(!showCounter)}>{""}Show Counter</button>
+      {showCounter && ( <Counter/> )}
     </div>
   );
 }
 
+function Counter(){
+  const [count, setCount] = useState(0);
 
-//COMPONENT = function that returns JSX
+  useEffect(() => {
+    console.log("Component Mounted!");
 
-export default App;
+    return() => {
+      console.log("Component Unmounted");
+    }
+  }, []);
+
+  useEffect(()=>{
+    console.log("Component Updated!");
+  }, [count]);
+
+  return <button onClick={() => setCount(count + 1)}>{count}</button>;
+}
